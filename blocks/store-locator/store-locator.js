@@ -1,3 +1,5 @@
+import { fetchPlaceholders } from '../../scripts/placeholders.js';
+
 function storeCard(store) {
   const li = document.createElement('li');
   li.className = 'store-locator-card';
@@ -20,19 +22,22 @@ export default async function decorate(block) {
   const source = new URL(link ? link.href : '/stores.json', window.location).pathname;
   block.textContent = '';
 
+  const { lang } = document.documentElement;
+  const ph = await fetchPlaceholders(lang === 'en' ? 'default' : `/${lang}`);
+
   const resp = await fetch(source);
   if (!resp.ok) {
-    block.textContent = 'Store list is not available right now.';
+    block.textContent = ph.storeUnavailable || 'Store list is not available right now.';
     return;
   }
   const { data } = await resp.json();
 
   const label = document.createElement('label');
-  label.textContent = 'Choose a city';
+  label.textContent = ph.chooseCity || 'Choose a city';
   const select = document.createElement('select');
   label.append(select);
   const cities = [...new Set(data.map((s) => s.City))].sort();
-  ['All cities', ...cities].forEach((city, i) => {
+  [ph.allCities || 'All cities', ...cities].forEach((city, i) => {
     const option = document.createElement('option');
     option.value = i === 0 ? '' : city;
     option.textContent = city;

@@ -171,8 +171,19 @@ export function decorateMain(main) {
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
+const LANGUAGES = ['fr'];
+
+/**
+ * Returns the page language from the first path segment, e.g. /fr/visit -> fr.
+ * @returns {string} The language code
+ */
+export function getLanguage() {
+  const [, first] = window.location.pathname.split('/');
+  return LANGUAGES.includes(first) ? first : 'en';
+}
+
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = getLanguage();
   decorateTemplateAndTheme();
   await runExperimentation(doc, experimentationConfig);
   const main = doc.querySelector('main');
