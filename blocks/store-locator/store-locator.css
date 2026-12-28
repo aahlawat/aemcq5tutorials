@@ -1,0 +1,35 @@
+.store-locator label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+  font-weight: 600;
+}
+
+.store-locator select {
+  padding: 8px;
+  font: inherit;
+}
+
+.store-locator ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 0;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.store-locator-card {
+  padding: 16px 24px;
+  border-radius: 8px;
+  background-color: var(--light-color);
+}
+
+.store-locator-card h3 {
+  margin-top: 0;
+}
+
+.store-locator-hours {
+  font-size: var(--body-font-size-s);
+}
